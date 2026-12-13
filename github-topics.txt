@@ -1,0 +1,16 @@
+ace-music
+ace-music-v1-flash
+lora
+lora-training
+lora-trainer
+music-generation
+music-ai
+text-to-music
+audio-dataset
+lyrics-alignment
+faster-whisper
+pytorch
+safetensors
+linux
+webui
+wsl2

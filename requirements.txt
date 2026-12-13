@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+waitress>=3.0,<4
+filelock>=3.16
+rapidfuzz>=3.10,<4

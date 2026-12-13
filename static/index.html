@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE Music V1 Flash LoRA Trainer · Alpha 39</title>
+<link rel="stylesheet" href="/static/style.css?v=38">
+<header><strong><span>ACE Music V1 Flash <span>LoRA Trainer · Alpha 39</span></span></strong><a href="https://acemusic.ai" target="_blank">ACE Music</a></header>
+<nav></nav>
+<main>
+<div id="message" role="status"></div>
+<section id="Dashboard"><h1>Overview</h1><div class="gpuSession"></div><article id="summary"></article><p id="hardware"></p><article class="resources"></article><h2>Recent jobs</h2><div id="recent"></div></section>
+<section id="Datasets"><h1>Datasets</h1><div class="bar"><select id="dataset" aria-label="Dataset"></select><button id="new">+ New dataset</button><button id="renameSet">Rename</button><button id="deleteSet" class="danger">Delete dataset</button></div>
+<dialog id="removeSet" aria-labelledby="removeHeading"><form id="removeForm">
+<h2 id="removeHeading">Delete dataset?</h2><p id="removeDescription"></p>
+<p>Job history, checkpoints and generated songs will stay. This cannot be undone.</p>
+<label>Type the dataset name to confirm<input required autocomplete="off" id="confirmName"></label>
+<div class="bar"><button type="button" id="cancelRemove">Cancel</button><button class="danger" id="confirmRemove" disabled>Delete permanently</button></div></form></dialog>
+<article><label class="upload">＋ Add audio files<input type="file" multiple accept="audio/*,.ogg,.opus" id="files"></label>
+<div class="bar"><input id="common" placeholder="Shared caption or trigger"><button id="apply">Apply to all</button></div>
+<label>Whisper language (optional)<input id="language" list="languages" autocomplete="off" autocapitalize="none" placeholder="Auto-detect per song"></label>
+<datalist id="languages"><option value="es">Spanish</option><option value="en">English</option><option value="he">Hebrew</option><option value="pt">Portuguese</option><option value="fr">French</option><option value="it">Italian</option></datalist>
+<div class="bar"><button data-job="Transcribe">Transcribe missing lyrics</button><button data-job="Sync">Sync lyrics</button><button data-job="Tokenize" class="primary">Prepare audio for training</button></div></article>
+<div id="tracks"></div></section>
+<section id="Training"><h1>Training</h1><article class="resources"></article><div id="trainLive"></div><div class="bar"><select id="profiles"></select><button id="saveProfile">Save profile</button><button id="defaults">Reset training defaults</button></div>
+<article><label>Training dataset<select id="trainingDataset"></select></label><p id="trainingSet"></p><label>Training audio<select id="songMode"><option value="clips">Random clips</option><option value="full">Full songs</option></select></label>
+<p id="clipInfo"></p><div id="parameters" class="grid"></div>
+<label>Training checkpoint<select id="initial" aria-describedby="checkpointName"></select><span id="checkpointName"></span></label><label><input type="checkbox" id="samples"> Generate checkpoint samples</label>
+<fieldset id="samplePanel" hidden disabled>
+<legend>Checkpoint samples</legend>
+<label><input type="checkbox" id="baseline"> Generate a base model comparison before training</label>
+<div id="plans"></div>
+<div class="bar"><button type="button" id="addSample">+ Add sample</button><small id="estimate"></small></div>
+<p>Random seeds are picked once per sample and reused across checkpoints. Extra renders add GPU time.</p>
+</fieldset>
+<p role="alert" id="trainError"></p><button data-job="Train" class="primary">Start training</button></article></section>
+<section id="Jobs"><h1>Jobs</h1><div class="gpuSession"></div><article class="resources"></article><label id="historyLabel" hidden>Job history<select id="jobHistory"></select></label><article id="livePanel" hidden><button id="listen">Listen live</button> <span id="listenStatus"></span>
+<input type="range" id="liveSeek" min="0" max="60" step="0.1" value="0" aria-label="Seek in generated audio" disabled>
+<div class="liveTimes"><span id="liveTime">0:00 / 1:00</span><span id="liveReady">0:00 ready</span></div></article><div id="jobAudio"></div><div id="jobs"></div></section>
+<section id="Checkpoints"><h1>Checkpoints</h1><label class="upload">Upload LoRA<input type="file" accept=".safetensors" id="adapterFile"></label><h2>Load from library</h2><div id="weights"></div></section>
+<section id="Studio"><h1>Studio</h1><div class="gpuSession"></div><article><label><input type="checkbox" id="keepGpu" checked> Keep model on GPU after generation</label><small id="keepHint"></small></article><div id="studioAudio"></div><article><label><input id="streaming" type="checkbox" checked> Streaming · Listen while generating</label><label>Generation engine<select id="runtime"><option value="nano16">Nano-vLLM · BF16</option><option value="nano4">Nano-vLLM · INT4</option><option value="transformers">Transformers · BF16 (compatibility)</option></select></label><label>LoRA<select id="adapter"></select></label><label>Prompt<input id="prompt" value="reggaeton"></label><label>Lyrics<textarea id="sampleLyrics" rows="8" placeholder="Leave blank for instrumental"></textarea></label><div class="grid" id="generation"></div><button class="primary" data-job="Studio">Generate song</button></article>
+<article><h2>Compare</h2><p>Use the same prompt, lyrics and seed across selected versions.</p><div id="choices"></div><button data-job="Compare">Render comparison</button></article></section>
+<section id="Library"><h1>Library</h1><input id="search" placeholder="Find a song or checkpoint"><div id="music"></div></section>
+<section id="Models"><h1>Models & settings</h1><div id="modelLive"></div><article><h2>ACE Music V1 Flash</h2><label>Model folder on this machine<input id="models" placeholder="Default · workspace/models"></label>
+<p>Downloads the BF16 LM, DiT, decoder, WannabeTokenizer V3 and training utilities. Whisper large-v3 downloads on first transcription. Use a dedicated folder for downloads.</p>
+<a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE" target="_blank">Community license and acceptable use policy ↗</a>
+<label><input type="checkbox" id="accepted"> I accept the model terms and acceptable use policy.</label>
+<button data-job="Models" class="primary">Download in background</button>
+<p id="root"></p></article>
+<article><h2>Third-party components</h2>
+<p>Base model · <a href="https://acemusic.ai">ACE Music</a></p>
+<p>Training utilities · <code>flashlib.py</code> and <code>lora.py</code> by <a href="https://huggingface.co/HoppouAI/ACE-Music-v1-Flash-LM-HoppouAI-LoRA">HoppouAI</a></p>
+<p>Audio tokenizer · <a href="https://huggingface.co/ManyOtherFunctions/Yue2-WannabeTokenizer">ManyOtherFunctions</a></p>
+<p>Transcription · Faster-Whisper</p></article></section>
+</main><script src="/static/app.js?v=39"></script></html>

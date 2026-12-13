@@ -1,0 +1,6 @@
+-r requirements.txt
+acemusic[pytorch] @ git+https://github.com/ACE-Music/ACE-Music-V1-Flash.git@43ceef1d021d885895751bf8706aaef0512ba74e
+huggingface_hub>=1,<2
+faster-whisper>=1.1
+av==15.1.0
+torchaudio
