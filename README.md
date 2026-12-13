@@ -6,7 +6,7 @@ Created by **[Koby Perez](https://youtube.com/@directedbykobyperez)**
 
 Prepare a song dataset, train a LoRA for the [ACE Music](https://acemusic.ai) V1 Flash language model, then compare checkpoints in a browser using the same prompt and seed. This independent community project runs locally without a Modal account.
 
-[Install](#install) · [First run](#first-run) · [Control reference](#control-reference) · [Credits and licensing](#credits-and-licensing)
+[Install](#install) · [Screenshots](#screenshots) · [First run](#first-run) · [Control reference](#control-reference) · [Credits and licensing](#credits-and-licensing)
 
 | Path | Alpha 39 verification |
 | --- | --- |
@@ -15,6 +15,18 @@ Prepare a song dataset, train a LoRA for the [ACE Music](https://acemusic.ai) V1
 | Windows | WSL2 is the intended GPU path. Native batch launchers support library mode only. Neither Windows path has been run in this review. |
 | Optional cloud deployment | Experimental and untested in this review. |
 
+
+## Screenshots
+
+These examples show a hosted session. Local installations use your own hardware and require no Modal account. Select any image to view it at full size.
+
+| Dashboard | Training |
+| --- | --- |
+| [![Dashboard showing songs, datasets and recent jobs](docs/screenshots/dashboard.webp)](docs/screenshots/dashboard.webp) | [![Training and validation loss over 3,000 steps](docs/screenshots/training.webp)](docs/screenshots/training.webp) |
+| **Jobs** | **Studio** |
+| [![Checkpoint samples with playback and download options](docs/screenshots/jobs.webp)](docs/screenshots/jobs.webp) | [![Studio waveform, streaming controls, LoRA selection and prompt](docs/screenshots/studio.webp)](docs/screenshots/studio.webp) |
+
+In this run, validation loss was lowest at step 50 while training loss continued to fall. Compare early and late checkpoints by ear before choosing an adapter.
 
 ## Audio and metrics
 
